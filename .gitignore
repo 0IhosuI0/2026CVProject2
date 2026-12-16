@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Training temp & pretrained base weights
+results/yolo_runs/
+yolov8n.pt
+
+# Large submission archives & videos
+*.mp4
+*.mov
+*.zip
