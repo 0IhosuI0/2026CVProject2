@@ -1,0 +1,11 @@
+Group,Setting,Model,Best Val Acc,Test Acc,Test Macro-F1,Final Train-Val Gap
+Learning Rate,lr=1e-2,ModifiedMobileNetV3,0.7492,0.7749,0.6993,0.0218
+Learning Rate,lr=1e-3 (base),ModifiedMobileNetV3,0.934,0.9227,0.9253,0.064
+Learning Rate,lr=1e-4,ModifiedMobileNetV3,0.923,0.9021,0.8885,0.0491
+Optimizer,SGD(momentum=0.9),ModifiedMobileNetV3,0.8911,0.8832,0.8669,0.0807
+Optimizer,Adam,ModifiedMobileNetV3,0.8614,0.8299,0.7716,0.0676
+Batch Size,batch=16,ModifiedMobileNetV3,0.9384,0.9416,0.9122,0.0504
+Batch Size,batch=64,ModifiedMobileNetV3,0.9406,0.9296,0.911,0.0554
+Regularization,"dropout=0.0, NoAug",ModifiedMobileNetV3,0.9483,0.9536,0.9489,0.0517
+Regularization,"dropout=0.5, Aug",ModifiedMobileNetV3,0.9373,0.9347,0.9351,0.0585
+Fine-tuning,Freeze Backbone,ModifiedMobileNetV3,0.8295,0.8196,0.7672,0.0455

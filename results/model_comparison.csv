@@ -1,0 +1,5 @@
+Model,Params (M),Best Val Acc,Test Acc,Test Macro-F1,Latency (ms/crop)
+ModifiedMobileNetV3,3.61,0.9395,0.9467,0.9387,2.294
+ModifiedEfficientNetB0,4.83,0.9472,0.9399,0.9168,2.412
+ModifiedResNet18,11.34,0.8801,0.89,0.8458,1.621
+CustomCNN,5.06,0.7657,0.8041,0.7163,1.802

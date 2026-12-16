@@ -1,0 +1,12 @@
+path: /home/ghtn10000/.cache/kagglehub/datasets/slavkoprytula/aquarium-data-cots/versions/1/aquarium_pretrain
+train: /home/ghtn10000/.cache/kagglehub/datasets/slavkoprytula/aquarium-data-cots/versions/1/aquarium_pretrain/train/images
+val: /home/ghtn10000/.cache/kagglehub/datasets/slavkoprytula/aquarium-data-cots/versions/1/aquarium_pretrain/valid/images
+test: /home/ghtn10000/.cache/kagglehub/datasets/slavkoprytula/aquarium-data-cots/versions/1/aquarium_pretrain/test/images
+names:
+  0: fish
+  1: jellyfish
+  2: penguin
+  3: puffin
+  4: shark
+  5: starfish
+  6: stingray
