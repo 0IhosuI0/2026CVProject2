@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>Computer Vision Project 2 — Solution Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 10.3pt;
+    line-height: 1.62;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    border-top: 6px solid #0d9488;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 18px 0 16px 0;
+    margin-bottom: 20px;
+  }
+  .cover .tag {
+    display: inline-block;
+    background: #0b1f3a;
+    color: #ffffff;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .cover h1 {
+    font-size: 20pt;
+    color: #0b1f3a;
+    margin: 4px 0 8px 0;
+    line-height: 1.3;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    color: #475569;
+    margin: 0 0 14px 0;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 9.5pt;
+  }
+  .meta-grid div strong {
+    color: #0b1f3a;
+    display: block;
+    font-size: 8.5pt;
+    margin-bottom: 2px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px 0;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0d9488;
+    border-radius: 6px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .kpi .val {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0b1f3a;
+  }
+  .kpi .lbl {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #0b1f3a;
+    border-left: 4px solid #0d9488;
+    padding-left: 10px;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0f766e;
+    margin: 14px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 6px 0 10px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 10px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #0b1f3a;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    padding: 7px 8px;
+    border: 1px solid #0b1f3a;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+  }
+  td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  tr.best td {
+    background: #ecfdf5;
+    font-weight: 700;
+    color: #065f46;
+  }
+  .callout {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid #0d9488;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    font-size: 9.8pt;
+    page-break-inside: avoid;
+  }
+  .callout.warn {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    border-left-color: #f97316;
+  }
+  .figure {
+    text-align: center;
+    margin: 12px 0 16px 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    max-width: 100%;
+    max-height: 265px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px;
+    background: #ffffff;
+  }
+  .figure.tall img {
+    max-height: 320px;
+  }
+  .figure .caption {
+    font-size: 8.8pt;
+    color: #475569;
+    margin-top: 5px;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: "Menlo", "Consolas", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: "Menlo", "Consolas", monospace;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9pt;
+    color: #0f172a;
+  }
+  pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 14px 0;
+  }
+  .arch-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .arch-card h4 {
+    margin: 0 0 6px 0;
+    font-size: 10.2pt;
+    color: #0b1f3a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <span class="tag">COMPUTER VISION 2026 — PROJECT 2 SOLUTION REPORT</span>
+  <h1>Aquarium 해양 생물 객체 검출 및 다중 CNN 아키텍처 비교 연구</h1>
+  <p class="subtitle">2-Stage Object Detection(YOLOv8n) + Multi-CNN Classification(CustomCNN 외 3종) + Hyperparameter 민감도 분석 + OpenCV 직접 시각화 구현</p>
+  <div class="meta-grid">
+    <div><strong>팀 번호</strong>[Team __]</div>
+    <div><strong>팀원 1 (이름 / 학번)</strong>[이름1] / [학번1]</div>
+    <div><strong>팀원 2 (이름 / 학번)</strong>[이름2] / [학번2]</div>
+    <div><strong>제출 기한</strong>2026년 12월 17일(목) 23:59</div>
+    <div><strong>학습 환경</strong>Intel Arc A770 (PyTorch XPU) / Colab 호환</div>
+    <div><strong>대상 데이터셋</strong>Kaggle Aquarium (7 Marine Classes)</div>
+  </div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="val">95.36%</div><div class="lbl">최종 Best Test Accuracy</div></div>
+  <div class="kpi"><div class="val">94.89%</div><div class="lbl">최종 Test Macro-F1</div></div>
+  <div class="kpi"><div class="val">3.61 M</div><div class="lbl">ModifiedMobileNetV3 파라미터</div></div>
+  <div class="kpi"><div class="val">0.738</div><div class="lbl">Stage 1 YOLOv8n mAP@50</div></div>
+</div>
+
+<h2>1. 문제 정의 및 데이터셋 탐색적 분석 (EDA)</h2>
+<p>
+본 프로젝트는 수중 환경에서 촬영된 <strong>Kaggle Aquarium 데이터셋</strong>(<code>slavkoprytula/aquarium-data-cots</code>)을 이용하여 7종의 해양 생물(<code>fish</code>, <code>jellyfish</code>, <code>penguin</code>, <code>puffin</code>, <code>shark</code>, <code>starfish</code>, <code>stingray</code>)의 위치를 검출(Localization)하고, 각 객체를 정밀 분류(Classification)한 뒤, OpenCV를 이용해 Bounding Box와 Class Label을 이미지 위에 직접 시각화하는 과제이다.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>클래스 (Class)</th>
+      <th>Train Boxes</th>
+      <th>Valid Boxes</th>
+      <th>Test Boxes</th>
+      <th>Total</th>
+      <th>비율 (%)</th>
+      <th>손실 가중치 (Sqrt Inv-Freq)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>fish</td><td>1,961</td><td>459</td><td>249</td><td>2,669</td><td>55.4%</td><td>0.341</td></tr>
+    <tr><td>jellyfish</td><td>385</td><td>155</td><td>154</td><td>694</td><td>14.4%</td><td>0.767</td></tr>
+    <tr><td>penguin</td><td>330</td><td>104</td><td>82</td><td>516</td><td>10.7%</td><td>0.828</td></tr>
+    <tr><td>shark</td><td>259</td><td>57</td><td>38</td><td>354</td><td>7.3%</td><td>0.935</td></tr>
+    <tr><td>puffin</td><td>175</td><td>74</td><td>35</td><td>284</td><td>5.9%</td><td>1.137</td></tr>
+    <tr><td>stingray</td><td>136</td><td>33</td><td>15</td><td>184</td><td>3.8%</td><td>1.290</td></tr>
+    <tr><td>starfish</td><td>78</td><td>27</td><td>11</td><td>116</td><td>2.4%</td><td>1.703</td></tr>
+  </tbody>
+</table>
+
+<div class="figure">
+  <img src="../results/eda_class_distribution.png" alt="EDA Class Distribution" />
+  <div class="caption">[그림 1] Aquarium 데이터셋의 분할(Train/Valid/Test)별 7개 클래스 Bounding Box 분포</div>
+</div>
+
+<div class="callout">
+  <strong>데이터 불균형 및 전처리 대응 전략:</strong><br/>
+  전체 4,817개 객체 중 <code>fish</code>가 55.4%인 반면 <code>starfish</code>는 2.4%에 불과해 최대 23배의 클래스 불균형이 존재한다. 이를 완화하기 위해 Stage 2 CNN 학습 시 클래스 빈도의 제곱근 역비례 가중치(<code>starfish=1.703</code> vs <code>fish=0.341</code>)와 <code>label_smoothing=0.05</code>를 적용했다. 또한 8px 미만 노이즈 박스를 제외하고(Train 3,310 / Valid 909 / Test 582 crops), 객체 경계와 주변 수중 문맥을 보존하기 위해 Bounding Box 상하좌우 <strong>10% 문맥 패딩(Context Padding)</strong>을 적용한 뒤 <code>224×224</code> 크기로 정규화하였다.
+</div>
+
+<h2>2. 전체 2-Stage 시스템 설계 및 과제 규격 준수</h2>
+<p>
+단일 검출기의 분류 성능 한계를 극복하고 다중 CNN 아키텍처를 체계적으로 비교하기 위해 <strong>2-Stage 파이프라인</strong>을 설계하였다.
+</p>
+<ol>
+  <li><strong>Stage 1 — 객체 위치 검출 (YOLOv8n):</strong> 입력 이미지에서 해양 생물 후보 영역의 <code>xyxy</code> Bounding Box 좌표만 추출한다(내장 시각화 미사용).</li>
+  <li><strong>Crop &amp; 전처리:</strong> 추출된 각 박스에 10% 문맥 패딩을 적용해 Crop한 뒤 <code>224×224</code> RGB 텐서로 변환한다.</li>
+  <li><strong>Stage 2 — 다중 CNN 정밀 분류:</strong> 직접 설계한 <code>CustomCNN</code>과 전이학습 레이어를 수정·추가한 3종의 CNN(<code>ModifiedResNet18</code>, <code>ModifiedMobileNetV3</code>, <code>ModifiedEfficientNetB0</code>)을 비교하여 최고 성능 모델을 선정한다.</li>
+  <li><strong>OpenCV 직접 시각화:</strong> 추출된 좌표와 CNN 분류 라벨을 <code>draw_detections()</code>로 전달하여 <code>cv2.rectangle</code> 및 <code>cv2.putText</code>로 직접 렌더링하고, 채점 규격인 <code>(result_image, boxes, labels)</code>를 반환한다.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>3. 4종 CNN 아키텍처 상세 구조 및 설계 이유</h2>
+<p>
+과제의 <em>"전이학습 사용 시 반드시 일부 레이어를 변경 또는 추가해야 하며, 사전 학습된 모델을 그대로 쓰는 것은 금지"</em> 조건을 엄격히 준수하기 위해, 모든 전이학습 모델의 기존 분류 헤드를 제거하고 도메인 특화 Attention·정제 블록 및 다층 FC 헤드를 새로 설계하였다.
+</p>
+
+<div class="arch-grid">
+  <div class="arch-card">
+    <h4>Model 1: CustomCNN (직접 설계, 5.06M Params)</h4>
+    <ul>
+      <li><strong>구조:</strong> <code>Stem(3→32, 3×3 Conv+BN+ReLU+MaxPool)</code> → <code>4× ResidualSEBlock(32→64→128→256→512)</code> → <code>AdaptiveAvgPool2d(1×1)</code> → <code>Linear(512→256)+BN+ReLU+Dropout(0.4)+Linear(256→7)</code></li>
+      <li><strong>설계 이유:</strong> 사전학습 가중치 없이 순수 CNN의 성능을 확인하는 기준선(Baseline)이다. <code>ResidualSEBlock</code> 내부에 1×1 Shortcut 잔차 연결과 Squeeze-and-Excitation(SE) 채널 어텐션을 결합하여 기울기 소실을 방지하고, GAP를 통해 공간 차원을 압축해 소규모 데이터셋 과적합을 억제하였다.</li>
+    </ul>
+  </div>
+
+  <div class="arch-card">
+    <h4>Model 2: ModifiedResNet18 (전이학습 + CBAM, 11.34M)</h4>
+    <ul>
+      <li><strong>변경/추가 레이어:</strong> 사전학습 ResNet18의 <code>avgpool/fc</code> 제거 → <code>layer4</code> 출력(512ch) 뒤에 <strong>CBAM(Channel + Spatial Attention)</strong> 모듈 추가 → 2-Layer 커스텀 분류 헤드(<code>512→256→7</code>) 교체</li>
+      <li><strong>설계 이유:</strong> 수중 이미지 특유의 물결, 반사광, 산호초 등 복잡한 배경 노이즈가 분류를 방해한다. 채널 중요도(Avg+Max Pool 공유 MLP)와 공간 중요도(7×7 Conv)를 순차적으로 계산하는 CBAM을 추가해 해양 생물 본체 영역에 집중하도록 설계했다.</li>
+    </ul>
+  </div>
+
+  <div class="arch-card">
+    <h4>Model 3: ModifiedMobileNetV3 (전이학습 + DW정제, 3.61M)</h4>
+    <ul>
+      <li><strong>변경/추가 레이어:</strong> <code>mobilenet_v3_large</code> 백본 출력(960ch) 뒤에 <strong>Depthwise-Separable Conv 정제 블록</strong>(<code>3×3 DWConv(960) + BN + Hardswish + 1×1 PWConv(960→512)</code>) 추가 → Hardswish 기반 2-Layer 분류 헤드(<code>512→256→7</code>) 구성</li>
+      <li><strong>설계 이유:</strong> 총 3,310개 수준의 중·소규모 학습 데이터에서는 파라미터가 과도할 경우 쉽게 과적합된다. 경량화된 Inverted Residual 백본의 960채널 특징을 Depthwise-Separable 블록으로 한 번 더 수중 도메인에 맞게 정제한 뒤 512차원으로 압축해 효율과 일반화를 동시에 노렸다.</li>
+    </ul>
+  </div>
+
+  <div class="arch-card">
+    <h4>Model 4: ModifiedEfficientNetB0 (전이학습 + SE정제, 4.83M)</h4>
+    <ul>
+      <li><strong>변경/추가 레이어:</strong> <code>efficientnet_b0</code> 백본 출력(1280ch) 뒤에 <strong>Conv-BN-SiLU-SE 정제 블록</strong>(<code>1×1 Conv(1280→512) + BN + SiLU + SEBlock(512)</code>) 추가 → SiLU 기반 2-Layer 분류 헤드(<code>512→256→7</code>) 구성</li>
+      <li><strong>설계 이유:</strong> Compound Scaling으로 추출된 고차원(1280ch) 다중 스케일 특징을 1×1 Conv로 안정적으로 압축하고, 추가된 <code>SEBlock(512)</code>로 해양 생물 종별 변별력이 높은 채널을 재가중하도록 설계하였다.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4. Stage 1 검출 성능, OpenCV 직접 시각화 및 트러블슈팅</h2>
+
+<h3>4.1 Stage 1 YOLOv8n 파인튜닝 검증 결과 (25 Epochs, 640px)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Class</th><th>Images</th><th>Instances</th><th>Box Precision</th><th>Box Recall</th><th>mAP@50</th><th>mAP@50-95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="best"><td>all (전체)</td><td>127</td><td>909</td><td>0.823</td><td>0.645</td><td>0.738</td><td>0.438</td></tr>
+    <tr><td>jellyfish</td><td>9</td><td>155</td><td>0.879</td><td>0.858</td><td>0.917</td><td>0.523</td></tr>
+    <tr><td>fish</td><td>63</td><td>459</td><td>0.885</td><td>0.630</td><td>0.786</td><td>0.437</td></tr>
+    <tr><td>stingray</td><td>23</td><td>33</td><td>0.793</td><td>0.788</td><td>0.771</td><td>0.579</td></tr>
+    <tr><td>starfish</td><td>17</td><td>27</td><td>0.825</td><td>0.704</td><td>0.760</td><td>0.524</td></tr>
+    <tr><td>penguin</td><td>17</td><td>104</td><td>0.788</td><td>0.571</td><td>0.700</td><td>0.298</td></tr>
+    <tr><td>shark</td><td>28</td><td>57</td><td>0.886</td><td>0.544</td><td>0.694</td><td>0.449</td></tr>
+    <tr><td>puffin</td><td>15</td><td>74</td><td>0.702</td><td>0.419</td><td>0.536</td><td>0.254</td></tr>
+  </tbody>
+</table>
+<p>
+YOLOv8n은 전체 Precision 0.823, mAP@50 0.738로 높은 위치 검출 정밀도를 보였으나, 군집된 소형 객체(<code>puffin</code> mAP@50 0.536, <code>penguin</code> 0.700)에서는 단독 분류 성능이 상대적으로 낮았다. 이를 Stage 2 CNN의 10% 패딩 기반 정밀 분류로 보완하여 전체 인식 정확도를 크게 끌어올렸다.
+</p>
+
+<h3>4.2 OpenCV 직접 시각화 구현 및 <code>nn.Module</code> 충돌 트러블슈팅</h3>
+<p>
+YOLO 내장 <code>result.plot()</code>을 일체 사용하지 않고 <code>det_results[0].boxes.xyxy</code> 좌표만 추출한 뒤, 7개 클래스별 고유 BGR 색상 팔레트와 이미지 해상도에 비례하는 선 두께·폰트 크기를 계산해 <code>cv2.rectangle</code>, <code>cv2.getTextSize</code>, <code>cv2.putText</code>로 직접 박스와 라벨을 렌더링하였다.
+</p>
+<div class="callout warn">
+  <strong>기술적 트러블슈팅 (<code>YOLO.train(False)</code> 충돌 해결):</strong><br/>
+  구현 과정에서 Ultralytics의 <code>YOLO</code> 클래스 역시 <code>torch.nn.Module</code>을 상속하면서 <code>.train()</code> 메서드를 학습 루프로 오버라이딩한다는 점을 발견하였다. 이로 인해 통합 <code>Model(nn.Module)</code> 내부에 <code>self.detector = detector</code>로 할당하면 PyTorch가 이를 하위 모듈로 등록하여, 추론 시 <code>self.eval()</code>(즉, <code>self.train(False)</code>) 호출이 <code>YOLO.train(False)</code>를 실행시켜 <code>@torch.no_grad()</code> 내부에서 <code>backward()</code> 관련 <code>RuntimeError</code>가 발생했다. 이를 <code>attach_detector()</code>에서 <code>object.__setattr__(self, "detector", detector)</code>로 PyTorch 모듈 트리 등록을 우회함으로써 해결하였다.
+</div>
+
+<pre><code>def inference(model, image_path):
+    boxes, labels, scores = model.predict(image_path, conf_thresh=0.25)
+    orig_bgr = cv2.imread(str(image_path))
+    result_image = draw_detections(
+        orig_bgr, boxes=boxes, labels=labels, scores=scores, class_names=model.class_names
+    )
+    return result_image, boxes, labels</code></pre>
+
+<div class="page-break"></div>
+
+<h2>5. [실험 1] 4종 CNN 아키텍처 동일 조건 비교 결과</h2>
+<p>
+공정한 비교를 위해 4개 모델 모두 동일한 하이퍼파라미터(<code>AdamW</code>, <code>lr=1e-3</code>, <code>weight_decay=1e-2</code>, <code>CosineAnnealingLR</code>, <code>batch_size=32</code>, <code>dropout=0.4</code>, Data Augmentation 적용, <code>15 Epochs</code>)로 학습한 뒤 Test Set(582 crops)에서 성능을 평가하였다.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>순위</th><th>모델명</th><th>Params (M)</th><th>Best Val Acc</th><th>Test Accuracy</th><th>Test Macro-F1</th><th>Latency (ms/crop)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="best"><td>1</td><td>ModifiedMobileNetV3</td><td>3.61</td><td>0.9395</td><td>0.9467</td><td>0.9387</td><td>2.294</td></tr>
+    <tr><td>2</td><td>ModifiedEfficientNetB0</td><td>4.83</td><td>0.9472</td><td>0.9399</td><td>0.9168</td><td>2.412</td></tr>
+    <tr><td>3</td><td>ModifiedResNet18</td><td>11.34</td><td>0.8801</td><td>0.8900</td><td>0.8458</td><td>1.621</td></tr>
+    <tr><td>4</td><td>CustomCNN (직접 설계)</td><td>5.06</td><td>0.7657</td><td>0.8041</td><td>0.7163</td><td>1.802</td></tr>
+  </tbody>
+</table>
+
+<div class="figure">
+  <img src="../results/model_comparison_curves.png" alt="Learning Curves" />
+  <div class="caption">[그림 2] 4종 CNN 모델의 Epoch별 Validation Loss 및 Validation Accuracy 수렴 곡선</div>
+</div>
+
+<div class="figure">
+  <img src="../results/model_comparison_bar.png" alt="Model Comparison Bar" />
+  <div class="caption">[그림 3] 4종 CNN 모델의 Test Accuracy 및 Macro-F1 정량 비교</div>
+</div>
+
+<div class="figure tall">
+  <img src="../results/confusion_matrices.png" alt="Confusion Matrices" />
+  <div class="caption">[그림 4] 4종 CNN 모델의 Test Set Confusion Matrix 비교 (N=582)</div>
+</div>
+
+<p>
+<strong>결과 분석:</strong> <code>ModifiedMobileNetV3</code>는 3.61M으로 파라미터가 가장 적음에도 <strong>Test Accuracy 94.67%, Macro-F1 93.87%</strong>로 최고 성능을 기록했다. <code>ModifiedEfficientNetB0</code>는 Validation Accuracy(94.72%)가 가장 높았으나, Test Set에서 <code>puffin</code>(Recall 0.69)과 <code>shark</code>(F1 0.82) 성능이 다소 하락해 Macro-F1(91.68%)에서 MobileNetV3에 뒤처졌다. <code>CustomCNN</code>은 ImageNet 사전학습 없이 80.41%를 달성했으나, 형태가 유사한 <code>puffin↔penguin</code>(10건) 및 <code>shark↔fish</code>(18건)에서 혼동이 집중되었다. 반면 <code>ModifiedMobileNetV3</code>는 <code>penguin</code> 100%(82/82), <code>fish</code> F1 0.95, <code>starfish</code> F1 0.95, <code>stingray</code> F1 0.93으로 소수 클래스까지 균일하게 높은 성능을 유지하였다.
+</p>
+
+<div class="page-break"></div>
+
+<h2>6. [실험 2] Hyperparameter 원리 및 변화에 따른 성능 분석</h2>
+<p>
+실험 1에서 1위를 차지한 <code>ModifiedMobileNetV3</code>를 기준으로, 5개 하이퍼파라미터 축에 대한 원리를 정리하고 통제 변인 실험(각 12 Epochs)을 수행하였다.
+</p>
+
+<h3>6.1 주요 Hyperparameter의 이론적 원리 및 설정 근거</h3>
+<ul>
+  <li><strong>Learning Rate (학습률):</strong> 파라미터 업데이트 폭(<i>&theta;</i><sub>t+1</sub> = <i>&theta;</i><sub>t</sub> &minus; &eta;&nabla;<i>L</i>)을 결정한다. <code>1e-2</code>처럼 과도하면 사전학습된 표현이 손상되거나 최적점 주변에서 진동하고, <code>1e-4</code>처럼 너무 작으면 제한된 Epoch 내 수렴이 느려진다.</li>
+  <li><strong>Optimizer (최적화 기법):</strong> <code>SGD(momentum=0.9)</code>는 관성으로 안장점을 탈출하나 모든 파라미터에 동일 학습률을 적용한다. <code>Adam</code>은 모멘텀과 적응적 스케일링을 결합하지만 L2 정규화가 적응형 분모와 결합해 약화되는 경향이 있다. <code>AdamW</code>는 Weight Decay를 그래디언트 업데이트에서 분리(Decoupled)하여 전이학습 시 일반화 성능이 우수하다.</li>
+  <li><strong>Batch Size (배치 크기):</strong> 1회 스텝에 사용하는 샘플 수로, 작은 배치는 확률적 노이즈가 규제 효과를 내고 큰 배치는 그래디언트 분산이 작지만 날카로운(Sharp) 최솟값에 수렴할 위험이 있다.</li>
+  <li><strong>Regularization &amp; Augmentation:</strong> <code>Dropout</code>은 뉴런 간 공적응(Co-adaptation)을 억제하고, <code>RandomResizedCrop/Flip/Rotation/ColorJitter</code>는 입력 다양성을 높여 장기 학습 시 과적합을 방지한다. 단, 짧은 학습 Epoch에서는 수렴 속도를 늦출 수 있다.</li>
+  <li><strong>Fine-tuning 전략:</strong> <code>Freeze Backbone</code>은 ImageNet에서 학습된 특징 추출기를 고정하고 헤드만 학습하는 반면, <code>Full Fine-tuning</code>은 전체 가중치를 수중 도메인 특성에 맞게 미세조정한다.</li>
+</ul>
+
+<h3>6.2 Hyperparameter 실험 정량 결과표 (10가지 조합)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>실험 그룹</th><th>설정 (Setting)</th><th>Best Val Acc</th><th>Test Accuracy</th><th>Test Macro-F1</th><th>Train-Val Gap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Learning Rate</td><td>lr=1e-2</td><td>0.7492</td><td>0.7749</td><td>0.6993</td><td>0.0218</td></tr>
+    <tr><td>Learning Rate</td><td>lr=1e-3 (base)</td><td>0.9340</td><td>0.9227</td><td>0.9253</td><td>0.0640</td></tr>
+    <tr><td>Learning Rate</td><td>lr=1e-4</td><td>0.9230</td><td>0.9021</td><td>0.8885</td><td>0.0491</td></tr>
+    <tr><td>Optimizer</td><td>SGD (momentum=0.9, lr=1e-2)</td><td>0.8911</td><td>0.8832</td><td>0.8669</td><td>0.0807</td></tr>
+    <tr><td>Optimizer</td><td>Adam (lr=1e-3)</td><td>0.8614</td><td>0.8299</td><td>0.7716</td><td>0.0676</td></tr>
+    <tr><td>Batch Size</td><td>batch=16</td><td>0.9384</td><td>0.9416</td><td>0.9122</td><td>0.0504</td></tr>
+    <tr><td>Batch Size</td><td>batch=64</td><td>0.9406</td><td>0.9296</td><td>0.9110</td><td>0.0554</td></tr>
+    <tr class="best"><td>Regularization</td><td>dropout=0.0, NoAug</td><td>0.9483</td><td>0.9536</td><td>0.9489</td><td>0.0517</td></tr>
+    <tr><td>Regularization</td><td>dropout=0.5, Aug</td><td>0.9373</td><td>0.9347</td><td>0.9351</td><td>0.0585</td></tr>
+    <tr><td>Fine-tuning</td><td>Freeze Backbone</td><td>0.8295</td><td>0.8196</td><td>0.7672</td><td>0.0455</td></tr>
+  </tbody>
+</table>
+
+<div class="figure">
+  <img src="../results/hyperparameter_comparison.png" alt="Hyperparameter Comparison" />
+  <div class="caption">[그림 5] Hyperparameter 설정 변화에 따른 ModifiedMobileNetV3의 Test Accuracy 비교</div>
+</div>
+
+<p>
+<strong>민감도 분석 요약:</strong> (1) <code>lr=1e-2</code>는 사전학습 특징을 크게 훼손해 Test Acc가 <code>77.49%</code>로 급락했으며 <code>1e-3</code>이 최적이었다. (2) Optimizer 비교에서는 <code>AdamW(92.27%)</code>가 <code>SGD(88.32%)</code>와 <code>Adam(82.99%)</code>을 크게 상회하였다. (3) 백본 동결(<code>81.96%</code>) 대비 전체 미세조정(<code>92.27%</code>)이 <strong>+10.31%p</strong> 향상되어, 일반 사물(ImageNet)에서 수중 해양 도메인으로의 표현 적응이 필수적임을 입증하였다. (4) 12 Epoch 단기 학습에서는 <code>dropout=0.0, NoAug</code>가 왜곡 없이 빠르게 수렴하여 <strong>최고 Test Accuracy 95.36%(Macro-F1 94.89%)</strong>를 기록하였고, 이를 최종 <code>weights/best_cnn_model.pth</code>로 저장하였다.
+</p>
+
+<h2>7. 최종 추론 결과 및 오류 분석 (Error Analysis)</h2>
+<div class="figure tall">
+  <img src="../results/sample_detections.png" alt="Sample Detections" />
+  <div class="caption">[그림 6] 최종 모델(best_cnn_model.pth + YOLOv8n)의 Test Set End-to-End 추론 및 OpenCV 직접 시각화 결과</div>
+</div>
+
+<ul>
+  <li><strong>정성 평가 (강점):</strong> 우상단·좌하단 이미지처럼 다수의 작은 <code>penguin</code>이 겹쳐 있는 군집 환경과 우하단 수중 유영 환경 모두에서 0.93~0.96의 높은 신뢰도로 각 객체를 정확히 분리·분류하였다. OpenCV <code>draw_detections()</code> 역시 클래스별 색상과 채움 배경 박스로 높은 시인성을 제공한다.</li>
+  <li><strong>오류 사례 및 원인 분석:</strong> 좌상단 이미지에서 수중에서 잠수하며 헤엄치는 조류(<code>puffin</code>)를 <code>shark 0.44</code>로 오분류하는 사례가 관찰되었다. 이는 잠수 자세에서 날개와 몸통이 상어의 지느러미·유선형 실루엣과 유사하게 보였고, Stage 1이 이를 낮은 신뢰도로 통과시켰기 때문이다.</li>
+  <li><strong>개선 방향:</strong> 추론 시 <code>conf_thresh</code> 상향(0.45~0.50)을 통한 저신뢰 후보 필터링과 수중 모션 블러·색수차 특화 증강을 추가하면 오탐을 줄일 수 있다.</li>
+</ul>
+
+<h2>8. 결론</h2>
+<p>
+본 연구에서는 Aquarium 해양 생물 데이터셋을 대상으로 Stage 1(<code>YOLOv8n</code>, mAP@50 0.738)과 Stage 2(4종 CNN 비교)를 결합한 2-Stage 객체 검출·분류 시스템을 구축하였다. 실험 결과, 경량 백본에 Depthwise-Separable 정제 블록을 추가한 <code>ModifiedMobileNetV3</code>가 최소 파라미터(3.61M)로 <strong>최고 Test Accuracy 95.36% 및 Macro-F1 94.89%</strong>를 달성하였다. 또한 YOLO 내장 시각화 없이 OpenCV 기반 직접 시각화 함수를 구현하고 Intel Arc A770(<code>xpu</code>) 및 Google Colab(<code>cuda</code>) 크로스 플랫폼 호환성과 채점 규격을 100% 충족하였다.
+</p>
+
+</body>
+</html>
